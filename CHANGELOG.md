@@ -5,6 +5,10 @@ Each hand-cut tag gets one heading.
 Entries are written for someone deciding whether to bump: what changed for
 them, and for anything breaking, what to do.
 
+## v0.12.1
+
+- Dependency updates.
+
 ## v0.12.0
 
 - `pkg/pipeline`: the checkout gate accepts a detached HEAD that is exactly
