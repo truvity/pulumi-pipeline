@@ -5,6 +5,29 @@ Each hand-cut tag gets one heading.
 Entries are written for someone deciding whether to bump: what changed for
 them, and for anything breaking, what to do.
 
+## v0.13.0
+
+- `pkg/urngolden`: `Declared` (and `DeclaredWith`) runs a Pulumi program under
+  mocks and returns, as sorted deterministic JSON, everything it declared:
+  every resource's URN, type, name, parent, provider reference, aliases,
+  `retainOnDelete`, `protect`, `dependsOn`, `ignoreChanges`,
+  `deleteBeforeReplace`, import id and inputs, plus every invoke. `Compare`
+  holds it to a golden file (`UPDATE_GOLDEN=1` rewrites; a difference names
+  each URN ADDED, REMOVED or CHANGED). `CompareFrozen` holds a chosen subset
+  (a tunnel, its secret, its token parameter) to a file that only
+  `UPDATE_FROZEN=1` rewrites and otherwise fails with a message starting
+  "STOP: owner go". `ConfigFromStackFile` reads a checked-in
+  `Pulumi.<stack>.yaml` as the program's config, replacing `secure:` values by
+  a placeholder.
+- `pkg/urngolden`: a golden holds no secret. A value marked secret, an input
+  whose key matches `token|secret|password|key` (other than `*Id`, `*ID`,
+  `*Name`), what the mock generates for a random resource or a private key,
+  and any string that holds one of those, is recorded as `[secret]`.
+  `AssertNoSecrets` (run on every golden `Compare`, `CompareFrozen` and the
+  writers handle) fails on PEM blocks, JWTs, Cloudflare token shapes, AWS
+  access keys and long base64 or hex blobs, and reports the kind and line,
+  never the value.
+
 ## v0.12.1
 
 - Dependency updates.

@@ -11,6 +11,14 @@
 //
 // UPDATE_GOLDEN=1 rewrites the file; a diff that is not an intended new
 // resource is a rename.
+//
+// Declared goes further than the names: it records, as JSON, every
+// registration's URN, parent, provider, options (aliases among them) and
+// inputs, and every invoke, so that a move of the code can be shown to change
+// no input of any resource. Compare holds the document to a file;
+// CompareFrozen holds a subset (the resources that must never move) to a file
+// that only UPDATE_FROZEN=1 rewrites, after the owner's go. A document holds
+// no secret: they are recorded as "[secret]" and AssertNoSecrets checks.
 package urngolden
 
 import (
